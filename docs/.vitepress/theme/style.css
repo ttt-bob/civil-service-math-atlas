@@ -1,0 +1,48 @@
+:root {
+  --vp-c-brand-1: #b45309;
+  --vp-c-brand-2: #d97706;
+  --vp-c-brand-3: #f59e0b;
+  --vp-c-brand-soft: rgba(245, 158, 11, .14);
+  --vp-home-hero-name-color: transparent;
+  --vp-home-hero-name-background: linear-gradient(120deg, #92400e 8%, #ea580c 52%, #ca8a04 100%);
+  --vp-home-hero-image-background-image: radial-gradient(circle, rgba(245, 158, 11, .3), transparent 68%);
+  --vp-home-hero-image-filter: blur(40px);
+  --vp-font-family-base: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+.dark { --vp-c-bg: #14100b; --vp-c-bg-alt: #1b1510; --vp-c-bg-soft: #241b13; --vp-c-bg-elv: #2b2016; }
+.VPHomeHero .name { letter-spacing: -.045em; }
+.VPHomeHero .text { max-width: 780px; letter-spacing: -.02em; }
+.VPHomeHero .tagline { max-width: 680px; line-height: 1.75; }
+.VPFeature { border: 1px solid var(--vp-c-divider); transition: transform .2s ease, border-color .2s ease; }
+.VPFeature:hover { transform: translateY(-3px); border-color: var(--vp-c-brand-2); }
+.VPDoc h2 { border-top: 0; margin-top: 32px; }
+.VPDoc table { display: table; width: 100%; }
+.stage-flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 24px 0; }
+.stage-card { border: 1px solid var(--vp-c-divider); border-radius: 12px; padding: 15px; background: var(--vp-c-bg-soft); }
+.stage-card strong { display: block; color: var(--vp-c-brand-1); margin-bottom: 6px; }
+.stage-card small { color: var(--vp-c-text-2); line-height: 1.55; }
+.formula-map { margin: 22px 0; overflow-x: auto; }
+.formula-map svg { width: 100%; min-width: 620px; height: auto; }
+.data-calc { margin: 22px 0 30px; }
+.calc-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.calc-tabs button { border: 1px solid var(--vp-c-divider); border-radius: 999px; padding: 7px 12px; color: var(--vp-c-text-2); background: var(--vp-c-bg); cursor: pointer; }
+.calc-tabs button:hover, .calc-tabs button.active { border-color: var(--vp-c-brand-2); color: #fff; background: var(--vp-c-brand-1); }
+.calc-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 1fr); gap: 14px; }
+.calc-panel { border: 1px solid var(--vp-c-divider); border-radius: 14px; padding: 18px; background: var(--vp-c-bg-soft); }
+.calc-panel h3 { margin: 0 0 14px; }
+.calc-panel label { display: block; margin: 0 0 13px; }
+.calc-panel label span { display: block; margin-bottom: 6px; color: var(--vp-c-text-2); font-size: 13px; font-weight: 650; }
+.calc-panel input { box-sizing: border-box; width: 100%; border: 1px solid var(--vp-c-divider); border-radius: 8px; padding: 10px; color: var(--vp-c-text-1); background: var(--vp-c-bg); font: inherit; }
+.calc-panel input:focus { outline: 2px solid var(--vp-c-brand-soft); border-color: var(--vp-c-brand-2); }
+.calc-result small { display: block; color: var(--vp-c-text-2); }
+.calc-result > strong { display: block; margin: 10px 0; color: var(--vp-c-brand-1); font-size: 23px; }
+.calc-formula, .calc-boundary { margin-top: 14px; padding: 10px 12px; border-radius: 8px; background: var(--vp-c-bg); color: var(--vp-c-text-2); font-size: 13px; line-height: 1.65; }
+.calc-formula b, .calc-boundary b { display: block; color: var(--vp-c-text-1); }
+.calc-error { color: #dc2626; font-weight: 650; }
+.calc-note { color: var(--vp-c-text-2); font-size: 12px; }
+.bar-chart { display: grid; gap: 12px; margin: 20px 0; padding: 18px; border: 1px solid var(--vp-c-divider); border-radius: 12px; background: var(--vp-c-bg-soft); }
+.bar-row { display: grid; grid-template-columns: 70px 1fr 58px; gap: 10px; align-items: center; font-size: 13px; }
+.bar-track { height: 16px; border-radius: 4px; background: var(--vp-c-divider); overflow: hidden; }
+.bar-fill { height: 100%; background: linear-gradient(90deg, #b45309, #f59e0b); }
+@media (max-width: 760px) { .stage-flow { grid-template-columns: 1fr 1fr; } .calc-grid { grid-template-columns: 1fr; } }
+@media (max-width: 480px) { .stage-flow { grid-template-columns: 1fr; } .bar-row { grid-template-columns: 58px 1fr 50px; } }
