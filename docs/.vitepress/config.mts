@@ -2,8 +2,8 @@ import { defineConfig } from 'vitepress'
 
 export default defineConfig({
   lang: 'zh-CN',
-  title: '资料分析 Atlas',
-  description: '公务员考试资料分析与速算的中文学习地图',
+  title: '考公数学计算 Atlas',
+  description: '公务员考试数学计算、数量关系与资料计算的中文学习地图',
   base: process.env.GITHUB_ACTIONS ? '/civil-service-math-atlas/' : '/',
   cleanUrls: true,
   lastUpdated: true,
@@ -13,9 +13,10 @@ export default defineConfig({
   ],
   themeConfig: {
     logo: '/logo.svg',
-    siteTitle: '资料分析 Atlas',
+    siteTitle: '考公数学计算 Atlas',
     nav: [
       { text: '知识地图', link: '/' },
+      { text: '主要题型', link: '/guide/problem-types' },
       { text: '公式计算器', link: '/tools/calculator' },
       { text: '公式速查', link: '/guide/cheatsheet' },
       { text: '官方来源', link: '/resources/sources' },
@@ -23,23 +24,24 @@ export default defineConfig({
     sidebar: [
       { text: '开始学习', items: [
         { text: '知识地图', link: '/' },
+        { text: '主要题型总览', link: '/guide/problem-types' },
         { text: '学习路线', link: '/guide/roadmap' },
         { text: '公式速查表', link: '/guide/cheatsheet' },
         { text: '浏览器计算器', link: '/tools/calculator' },
       ]},
-      { text: '01 · 数字基本功', collapsed: false, items: [
+      { text: '01 · 基础计算', collapsed: false, items: [
         { text: '乘除法与速算', link: '/basics/arithmetic' },
         { text: '百分比与百分点', link: '/basics/percentage' },
         { text: '估算、截位与误差', link: '/skills/estimation' },
       ]},
-      { text: '02 · 增长体系', collapsed: false, items: [
+      { text: '02 · 增长与时间比较', collapsed: false, items: [
         { text: '增长量与增长率', link: '/growth/rate-and-amount' },
         { text: '现期与基期', link: '/growth/base-current' },
         { text: '同比与环比', link: '/growth/yoy-mom' },
         { text: '隔年增长', link: '/growth/two-year' },
         { text: '年均增长', link: '/growth/annual-average' },
       ]},
-      { text: '03 · 结构关系', collapsed: false, items: [
+      { text: '03 · 比例与结构', collapsed: false, items: [
         { text: '比重与比重变化', link: '/structure/proportion' },
         { text: '平均数与两期平均', link: '/structure/average' },
         { text: '倍数与翻番', link: '/structure/multiple' },
@@ -50,7 +52,7 @@ export default defineConfig({
         { text: '两期比较', link: '/advanced/two-period' },
         { text: '趋势与合理预测', link: '/advanced/forecast' },
       ]},
-      { text: '05 · 资料与说明', collapsed: false, items: [
+      { text: '05 · 工具与说明', collapsed: false, items: [
         { text: '官方大纲观察', link: '/resources/exam-outline' },
         { text: '来源与版权', link: '/resources/sources' },
       ]},
