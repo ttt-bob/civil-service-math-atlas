@@ -15,7 +15,7 @@ const definitions: Record<Mode, { title: string; fields: [string, keyof typeof v
   forecast: { title: '复合增长预测', fields: [['当前量 A', 'a', '例如 100'], ['假设年增长率 r（%）', 'rate', '例如 8'], ['向后期数 n', 'years', '例如 3']], formula: '预测值 = A × (1 + r)^n', boundary: '这只是“增速保持不变”的情景外推，不是事实预测；r > −100%，n 为非负数。' },
 }
 
-const number = (key: keyof typeof values) => Number(values[key])
+const number = (key: keyof typeof values) => values[key].trim() === '' ? Number.NaN : Number(values[key])
 const format = (value: number) => Number.isFinite(value) ? value.toLocaleString('zh-CN', { maximumFractionDigits: 4 }) : '—'
 
 const calculation = computed(() => {
@@ -37,10 +37,10 @@ const calculation = computed(() => {
       if (total === 0) return { error: '整体量不能为 0。', lines: [] }
       return { error: '', lines: [`比重：${format(part / total * 100)}%`, `每 100 单位整体中约有 ${format(part / total * 100)} 单位`] }
     case 'annual':
-      if (a <= 0 || b <= 0 || n <= 0) return { error: '初期量、末期量和间隔数都必须大于 0。', lines: [] }
+      if (a <= 0 || b <= 0 || n <= 0 || !Number.isInteger(n)) return { error: '初期量、末期量必须大于 0；间隔数必须为正整数。', lines: [] }
       return { error: '', lines: [`年均增长率：${format((Math.pow(a / b, 1 / n) - 1) * 100)}%`, `总增长率：${format((a / b - 1) * 100)}%`] }
     case 'forecast':
-      if (r <= -1 || n < 0) return { error: '增长率须大于 −100%，期数不能为负。', lines: [] }
+      if (r <= -1 || n < 0 || !Number.isInteger(n)) return { error: '增长率须大于 −100%，期数必须为非负整数。', lines: [] }
       return { error: '', lines: [`情景预测值：${format(a * Math.pow(1 + r, n))}`, `累计变化：${format((Math.pow(1 + r, n) - 1) * 100)}%`] }
   }
 })
